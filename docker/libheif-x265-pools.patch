@@ -1,0 +1,25 @@
+--- a/libheif/plugins/encoder_x265.cc
++++ b/libheif/plugins/encoder_x265.cc
+@@ -24,6 +24,7 @@
+ #include <memory>
+ #include <sstream>
+ #include <string>
++#include <cstdlib>
+ #include <cstring>
+ #include <cstdio>
+ #include <cassert>
+@@ -927,6 +928,14 @@
+   api->param_parse(param, "psy-rd", "1.0");
+   api->param_parse(param, "psy-rdoq", "1.0");
+ 
++  // x265 sizes its thread pool from NUMA topology via libnuma, which fails inside containers and
++  // leaves the encoder on one core. HEIF_X265_POOLS sets the pool explicitly (x265 "pools" syntax).
++  // Applied before user parameters so an explicit "x265:pools" still wins.
++  const char* pools = getenv("HEIF_X265_POOLS");
++  if (pools && *pools && api->param_parse(param, "pools", pools) < 0) {
++    fprintf(stderr, "libheif: ignoring invalid HEIF_X265_POOLS=%s\n", pools);
++  }
++
+   heif_color_profile_nclx* nclx = nullptr;
+   heif_error err = heif_image_get_nclx_color_profile(image, &nclx);
+   if (err.code != heif_error_Ok) {
