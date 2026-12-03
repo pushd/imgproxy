@@ -1,6 +1,6 @@
 --- a/libheif/plugins/encoder_x265.cc
 +++ b/libheif/plugins/encoder_x265.cc
-@@ -24,6 +24,7 @@
+@@ -25,6 +25,7 @@
  #include <memory>
  #include <sstream>
  #include <string>
@@ -8,7 +8,7 @@
  #include <cstring>
  #include <cstdio>
  #include <cassert>
-@@ -927,6 +928,14 @@
+@@ -934,6 +935,14 @@
    api->param_parse(param, "psy-rd", "1.0");
    api->param_parse(param, "psy-rdoq", "1.0");
  
